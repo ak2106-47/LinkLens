@@ -1,0 +1,16 @@
+# Build artifacts
+*.zip
+
+# Dependencies (none required, but just in case)
+node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Never commit secrets
+*.key
+secrets.json

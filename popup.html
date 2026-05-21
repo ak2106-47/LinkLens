@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkLens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="hdr">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+      </div>
+      <div class="wordmark">
+        <span class="name">LinkLens</span>
+        <span class="tag">Phishing &amp; typosquat warner</span>
+      </div>
+    </header>
+
+    <section id="status-card" class="card status-loading">
+      <div class="status-row">
+        <span class="dot"></span>
+        <span id="status-label" class="status-label">Checking this site…</span>
+      </div>
+      <p id="status-domain" class="status-domain"></p>
+      <p id="status-detail" class="status-detail"></p>
+    </section>
+
+    <section id="risk-card" class="card" hidden>
+      <div class="card-head">
+        <h2>Local risk signals</h2>
+        <span id="risk-band" class="pill">—</span>
+      </div>
+      <ul id="risk-list" class="signal-list"></ul>
+    </section>
+
+    <section id="reputation-card" class="card">
+      <div class="card-head">
+        <h2>Security signals</h2>
+        <span id="rep-band" class="pill">Off</span>
+      </div>
+      <div id="rep-disabled" class="rep-disabled">
+        <p class="muted">Add a free VirusTotal API key to check the current site's reputation against 70+ security engines. Lookups are manual and cached. Your key stays on this device.</p>
+        <div class="add-row rep-key-row">
+          <input id="vt-key" class="inp" type="password" placeholder="VirusTotal API key" autocomplete="off">
+          <button id="save-key" class="btn btn-solid" type="button">Save</button>
+        </div>
+        <a class="rep-link" id="vt-help" href="https://www.virustotal.com/gui/my-apikey" target="_blank" rel="noopener">Where do I get a key?</a>
+      </div>
+      <div id="rep-enabled" hidden>
+        <label class="rep-auto">
+          <input type="checkbox" id="auto-toggle">
+          <span>Auto-check sites flagged with elevated/high local signals</span>
+        </label>
+        <button id="check-rep" class="btn btn-solid btn-block" type="button">Check this site's reputation</button>
+        <div id="rep-result" class="rep-result" hidden>
+          <div class="rep-flag-row">
+            <span id="rep-flag" class="rep-flag">—</span>
+            <span id="rep-source" class="rep-source"></span>
+          </div>
+          <p id="rep-breakdown" class="rep-breakdown"></p>
+          <p id="rep-cached" class="rep-cached"></p>
+        </div>
+        <p id="rep-error" class="rep-error" hidden></p>
+        <div class="rep-foot">
+          <span id="rep-usage" class="muted"></span>
+          <button id="forget-key" class="rep-link-btn" type="button">Remove key</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card actions" id="site-actions" hidden>
+      <button id="trust-btn" class="btn btn-ghost" type="button">Mark this site as trusted</button>
+      <button id="untrust-btn" class="btn btn-ghost" type="button" hidden>Remove from trusted</button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Watched brands</h2>
+        <span id="brand-count" class="pill">0</span>
+      </div>
+      <p class="muted">Add your bank, employer, or any site you want protected. Detection runs entirely on your device.</p>
+      <div class="add-row">
+        <input id="brand-name" class="inp" type="text" placeholder="Name (e.g. My Bank)" autocomplete="off">
+        <input id="brand-domain" class="inp" type="text" placeholder="domain.com" autocomplete="off">
+        <button id="add-brand" class="btn btn-solid" type="button">Add</button>
+      </div>
+      <ul id="brand-list" class="brand-list"></ul>
+    </section>
+
+    <section class="card" id="trusted-section" hidden>
+      <div class="card-head">
+        <h2>Trusted sites</h2>
+        <span id="trusted-count" class="pill">0</span>
+      </div>
+      <ul id="trusted-list" class="brand-list"></ul>
+    </section>
+
+    <footer class="ftr">
+      <span>100% local · no data leaves your browser</span>
+    </footer>
+  </div>
+  <script src="lookalike.js"></script>
+  <script src="reputation.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
