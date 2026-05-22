@@ -77,4 +77,4 @@ No data is shared with any other third party.
 
 ## Contact
 
-For questions about this policy, contact: akuma486@asu.edu
+For questions about this policy, contact: kapoorva21@gmail.com
