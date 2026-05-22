@@ -41,36 +41,57 @@ Where it works: regular web pages, social feeds, and Outlook web email. Note
 that Gmail and some ad networks sandbox their content in a way that blocks all
 browser extensions from reading those links — see the listing's notes.
 
+Made with ❤️ by Apoorva Kumar
+
 ## Category
 
 Privacy & Security
 
 ## Privacy practices answers (dashboard form)
 
-- **Single purpose:** Warn users when a link or site impersonates a trusted
-  brand, and optionally check a link's reputation on demand.
-- **Permission — storage:** Saves the user's watched brands, trusted sites,
-  dismissed warnings, optional API key, and a local reputation cache.
-- **Permission — optional host (virustotal.com):** Requested only when the user
-  enables the reputation feature; used solely for user-initiated lookups with
-  the user's own key.
-- **Why content scripts run in all frames:** The link-hover safety check must
-  read links inside embedded frames — notably ad frames (a common malvertising
-  vector) and webmail message bodies (e.g. Outlook). The page-level warning
-  banner runs only in the top frame. Frame content is analyzed in memory and is
-  never stored or transmitted.
-- **Remote code:** None.
-- **Data collection / transmission:** By default none. One optional feature,
-  off by default and enabled only with the user's own VirusTotal key, sends a
-  domain name to VirusTotal — either on a manual click or, if the user turns on
-  auto-check, automatically but only for sites already flagged risky by local
-  checks. No data is sent to the developer.
-- **Data usage certification:** not sold to third parties; not used/transferred
-  for unrelated purposes; not used for creditworthiness/lending.
+These are the exact strings entered in the Privacy practices tab.
 
-## Screenshots to capture (1280×800 or 640×400)
+**Single purpose description:**
+LinkLens warns users when a link or website is impersonating a trusted brand
+(typosquatting, look-alike characters, or brand-as-decoy domains), and lets users
+check a link's reputation on demand. All detection runs locally in the browser.
 
-1. The hover tooltip on a normal link (green "Goes directly", Low risk).
-2. The hover tooltip on a redirect/shortened link (amber "Redirects").
-3. The page-level impersonation banner on a look-alike site.
+**storage justification:**
+The storage permission saves the user's settings locally on their device: watched
+brands they add, sites they mark as trusted, dismissed warnings, an optional
+VirusTotal API key the user enters, and a local cache of recent reputation results
+to reduce repeat lookups. None of this data is transmitted anywhere.
+
+**Host permission justification (covers BOTH the virustotal.com host and the
+broad content-script match, since the in-depth-review warning is about the
+content_scripts match pattern):**
+The virustotal.com host permission is requested only when the user enables the
+optional reputation feature. It is used solely for lookups the user initiates,
+with the user's own VirusTotal API key; only a domain name is sent, only on user
+action, directly from the user's browser to VirusTotal. No data is sent to the
+developer, and the feature is off until the user adds a key.
+
+The content scripts use a broad match (all http/https pages, including subframes)
+because the extension's single purpose — warning about phishing and look-alike
+links — requires inspecting links on any site the user visits, and inside embedded
+frames such as ad frames (a common malvertising vector) and webmail message bodies
+like Outlook. Phishing links are not confined to a fixed set of sites, so
+protection cannot be limited to an enumerable list. All analysis happens locally
+in the browser; page and frame content is never stored or transmitted.
+
+**Remote code:** No, not using remote code. All code is in the package; the only
+external request is the optional, user-initiated VirusTotal lookup, which returns
+data, not executable code.
+
+**Data usage — categories:** Website content (a domain name is transmitted to
+VirusTotal on user action). All other categories: none.
+
+**Data usage certification:** not sold to third parties; not used/transferred
+for unrelated purposes; not used for creditworthiness/lending.
+
+## Screenshots used (1280×800)
+
+1. amzn.com — typosquat caught ("One or two letters off from Amazon"), Low risk.
+2. wikipedia.org — clean mainstream site, "Goes directly", Low risk.
+3. cracksports.me — high-risk catch, "Extremely high risk, 7 flagged of 91".
 4. The popup: status, watched brands, and the reputation/key section.
