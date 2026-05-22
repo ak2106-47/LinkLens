@@ -318,9 +318,25 @@
           if (resp.status === "unavailable") { render(read, { status: "unavailable" }); return; }
           if (resp.status === "error") { render(read, { status: "error", message: resp.message }); return; }
           const r = resp.result;
-          const detail = r && r.total === 0
-            ? "No engine has data on this domain yet."
-            : (r ? `${r.malicious} flagged of ${r.total} engines` : "");
+          let detail = "";
+          if (r) {
+            if (r.total === 0) {
+              detail = "No engine has data on this domain yet.";
+            } else {
+              const mal = r.malicious || 0;
+              const sus = r.suspicious || 0;
+              const flagged = mal + sus;
+              if (flagged === 0) {
+                detail = `No engines flagged it (of ${r.total})`;
+              } else if (sus > 0 && mal > 0) {
+                detail = `${mal} flagged, ${sus} suspicious of ${r.total} engines`;
+              } else if (sus > 0) {
+                detail = `${sus} flagged it as suspicious of ${r.total} engines`;
+              } else {
+                detail = `${mal} flagged of ${r.total} engines`;
+              }
+            }
+          }
           render(read, { status: "done", band: r ? r.band : "unknown", detail });
         }
       );
